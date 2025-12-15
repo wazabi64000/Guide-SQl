@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02 - SQL c'est quoi ?</title>
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <h1>SQL en mode FUN</h1>
+            <ul>
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="01-intro.html" class="active">01 Intro</a></li>
+                <li><a href="02-sql-cest-quoi.html">02 SQL c'est quoi ?</a></li>
+                <li><a href="03-conception-mcd-mld.html">03 Conception</a></li>
+                <li><a href="04-outils.html">04 Outils</a></li>
+                <li><a href="05-premiere-base.html">05 1ère base</a></li>
+                <li><a href="06-structure-types.html">06 Types</a></li>
+                <li><a href="07-manipuler-tables.html">07 Manipuler</a></li>
+                <li><a href="08-crud.html">08 CRUD</a></li>
+                <li><a href="09-relations.html">09 Relations</a></li>
+                <li><a href="10-deuxieme-table.html">10 2ème table</a></li>
+            </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section>
+      <h2>02 • SQL — Concepts fondamentaux</h2>
+
+      <p class="lead">Objectif : comprendre les instructions de base de SQL via des analogies métier et exercices pratiques.</p>
+
+      <h3>Qu'est‑ce que SQL ?</h3>
+      <p>
+        SQL (Structured Query Language) est le langage déclaratif standard pour interroger, manipuler et administrer des bases de données relationnelles.
+        On indique <em>ce que</em> l’on souhaite obtenir — le moteur se charge du <em>comment</em>.
+      </p>
+
+      <h3>Vocabulaire essentiel</h3>
+      <ul>
+        <li><strong>Table</strong> : tableau structuré (ligne = enregistrement, colonne = attribut).</li>
+        <li><strong>Schéma</strong> : définition des tables et contraintes (le plan).</li>
+        <li><strong>Ligne / tuple</strong> : unité d’enregistrement.</li>
+        <li><strong>Colonne / champ</strong> : attribut d’un enregistrement (type, contraintes).</li>
+      </ul>
+
+      <h3>Commandes essentielles</h3>
+
+      <h4>SELECT — récupérer de l'information</h4>
+      <p>Analogique : dans un supermarché, vous notez "pommes, yaourts" — vous décrivez ce que vous voulez, pas le chemin du chariot.</p>
+      <pre><code>SELECT nom, email
+FROM utilisateurs;</code></pre>
+
+      <h4>WHERE — filtrer</h4>
+      <p>La loupe du détective : retenir uniquement les enregistrements qui satisfont la condition.</p>
+      <pre><code>SELECT *
+FROM ventes
+WHERE montant > 100;</code></pre>
+
+      <h4>ORDER BY / LIMIT / OFFSET</h4>
+      <p>Trier et paginer : trier les CV, feuilleter un catalogue...</p>
+
+      <h4>INSERT / UPDATE / DELETE</h4>
+      <p>Modifier le contenu de la base : ajouter, corriger, supprimer. Pensez transactions pour les opérations critiques.</p>
+
+      <h4>JOIN — combiner des tables</h4>
+      <p>Assembler des dossiers RH : joindre la table <em>employés</em> et la table <em>badges</em> pour obtenir la vue complète.</p>
+      <pre><code>SELECT e.nom, b.numero_badge
+FROM employes e
+INNER JOIN badges b ON e.id = b.employe_id;</code></pre>
+
+      <h4>GROUP BY / HAVING — agrégation</h4>
+      <p>Consolider des factures par client pour produire des totaux annuels.</p>
+      <pre><code>SELECT client_id, SUM(montant) AS total_annuel
+FROM factures
+GROUP BY client_id
+HAVING SUM(montant) > 1000;</code></pre>
+
+      <h3>Bonnes pratiques</h3>
+      <ul>
+        <li>Préciser les colonnes au lieu de <code>SELECT *</code> en production.</li>
+        <li>Indexer les colonnes fréquemment utilisées en <code>WHERE</code> ou <code>JOIN</code>.</li>
+        <li>Encadrer les modifications critiques par des transactions.</li>
+        <li>Tester les <code>DELETE</code>/<code>UPDATE</code> via un <code>SELECT</code> équivalent.</li>
+      </ul>
+
+      <h3>Analogies avancées</h3>
+      <ol>
+        <li>Bibliothèque : tables = rayons, index = sommaire.</li>
+        <li>Orchestre : la requête est la partition, le moteur est le chef.</li>
+        <li>Cantine : <code>GROUP BY</code> = plateaux par table.</li>
+      </ol>
+
+      <h3>Exercices pratiques</h3>
+      <p class="muted">Contexte : deux tables (utilisateurs, commandes). Exécuter sur SQLite/Postgres/MySQL.</p>
+
+      <pre><code>-- Table : utilisateurs
+CREATE TABLE utilisateurs (
+  id INTEGER PRIMARY KEY,
+  nom TEXT,
+  email TEXT,
+  age INTEGER,
+  pays TEXT
+);
+
+-- Table : commandes
+CREATE TABLE commandes (
+  id INTEGER PRIMARY KEY,
+  utilisateur_id INTEGER,
+  montant NUMERIC,
+  statut TEXT,
+  date_commande DATE
+);
+</code></pre>
+
+      <div class="exercice">
+        <h4>Exercice 1 — Sélection basique</h4>
+        <p>Récupérer le nom et l'email des utilisateurs &lt; 25 ans en France.</p>
+        <button class="toggle-solution">Voir la solution</button>
+        <div class="solution"> <pre><code>SELECT nom, email
+FROM utilisateurs
+WHERE age &lt; 25 AND pays = 'FR';</code></pre> </div>
+      </div>
+
+      <div class="exercice">
+        <h4>Exercice 2 — Tri et pagination</h4>
+        <p>Lister les 10 utilisateurs les plus âgés.</p>
+        <button class="toggle-solution">Voir la solution</button>
+        <div class="solution"> <pre><code>SELECT nom, age
+FROM utilisateurs
+ORDER BY age DESC
+LIMIT 10;</code></pre> </div>
+      </div>
+
+      <div class="exercice">
+        <h4>Exercice 3 — Jointure</h4>
+        <p>Liste des commandes terminées avec le nom du client.</p>
+        <button class="toggle-solution">Voir la solution</button>
+        <div class="solution"> <pre><code>SELECT c.id AS commande_id, u.nom AS client, c.montant, c.date_commande
+FROM commandes c
+INNER JOIN utilisateurs u ON c.utilisateur_id = u.id
+WHERE c.statut = 'terminee';</code></pre> </div>
+      </div>
+
+      <div class="exercice">
+        <h4>Exercice 4 — Agrégation</h4>
+        <p>Montant total des commandes par utilisateur, filtrer > 500.</p>
+        <button class="toggle-solution">Voir la solution</button>
+        <div class="solution"> <pre><code>SELECT u.id, u.nom, SUM(c.montant) AS total_commandes
+FROM utilisateurs u
+JOIN commandes c ON u.id = c.utilisateur_id
+GROUP BY u.id, u.nom
+HAVING SUM(c.montant) &gt; 500;</code></pre> </div>
+      </div>
+
+      <div class="exercice">
+        <h4>Exercice 5 — Manipulation</h4>
+        <p>Insérer un utilisateur, mettre à jour son email, supprimer s'il n'a pas de commande.</p>
+        <button class="toggle-solution">Voir la solution</button>
+        <div class="solution"> <pre><code>BEGIN;
+
+INSERT INTO utilisateurs (nom, email, age, pays)
+VALUES ('Martin Dupont', 'm.dupont@example.com', 28, 'FR');
+
+UPDATE utilisateurs
+SET email = 'martin.dupont@entreprise.com'
+WHERE nom = 'Martin Dupont';
+
+DELETE FROM utilisateurs
+WHERE id = (SELECT id FROM utilisateurs WHERE nom = 'Martin Dupont')
+  AND NOT EXISTS (SELECT 1 FROM commandes WHERE utilisateur_id = utilisateurs.id);
+
+COMMIT;</code></pre> </div>
+      </div>
+
+      <div class="exercice">
+        <h4>Exercice 6 — Rapport mensuel</h4>
+        <p>Pour chaque mois de l'année en cours : nb commandes terminées, total, panier moyen.</p>
+        <button class="toggle-solution">Voir la solution</button>
+        <div class="solution"> <pre><code>SELECT
+  DATE_TRUNC('month', date_commande)::date AS mois,
+  COUNT(*) FILTER (WHERE statut = 'terminee') AS nb_commandes_terminees,
+  SUM(montant) FILTER (WHERE statut = 'terminee') AS total_montant_termine,
+  AVG(montant) FILTER (WHERE statut = 'terminee') AS panier_moyen
+FROM commandes
+WHERE DATE_PART('year', date_commande) = DATE_PART('year', CURRENT_DATE)
+GROUP BY DATE_TRUNC('month', date_commande)
+ORDER BY mois;</code></pre>
+        <p class="muted">(Adapter pour SGBD sans <code>FILTER</code>.)</p>
+        </div>
+      </div>
+
+      <p class="note">Checklist : préciser colonnes, vérifier cardinalité des jointures, tester SELECT avant UPDATE/DELETE, transactions pour opérations critiques.</p>
+
+    <h2>Commandes essentielles MySQL</h2>
+
+<h3>Accès au serveur MySQL</h3>
+<p>Connexion au service MySQL via le terminal.</p>
+<pre>
+mysql -u root -p
+</pre>
+<p><strong>Exemple :</strong> connexion avec l'utilisateur « admin » :</p>
+<pre>
+mysql -u admin -p
+</pre>
+
+<h3>Afficher les bases</h3>
+<p>Liste l'ensemble des schémas disponibles sur le serveur.</p>
+<pre>
+SHOW DATABASES;
+</pre>
+<p><strong>Exemple :</strong> vous venez d'installer MySQL, vous verrez notamment : <em>information_schema</em>, <em>mysql</em>, <em>performance_schema</em>.</p>
+
+<h3>Utiliser une base</h3>
+<p>Sélectionner le schéma actif avant d'exécuter des opérations.</p>
+<pre>
+USE nom_de_la_base;
+</pre>
+<p><strong>Exemple :</strong></p>
+<pre>
+USE entreprise;
+</pre>
+
+<h3>Créer une base</h3>
+<p>Création d'un schéma compatible UTF‑8, bonne pratique standard.</p>
+<pre>
+CREATE DATABASE nom_de_la_base
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_general_ci;
+</pre>
+<p><strong>Exemple :</strong></p>
+<pre>
+CREATE DATABASE boutique
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_general_ci;
+</pre>
+
+<h3>Supprimer une base</h3>
+<p>Suppression irréversible d'un schéma.</p>
+<pre>
+DROP DATABASE nom_de_la_base;
+</pre>
+<p><strong>Exemple :</strong></p>
+<pre>
+DROP DATABASE tests_temp;
+</pre>
+
+<h2>Créer et utiliser une base de données : procédure détaillée</h2>
+
+<h3>1. Création d’une base de données</h3>
+<p>La création d’un schéma constitue la première étape avant toute modélisation. Elle s’effectue via une instruction SQL standard.</p>
+<pre>
+CREATE DATABASE gestion_projets
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_general_ci;
+</pre>
+
+<h3>2. Accès à la base nouvellement créée</h3>
+<p>Une fois le schéma généré, il doit être désigné comme espace de travail actif.</p>
+<pre>
+USE gestion_projets;
+</pre>
+
+<h3>3. Vérification du périmètre</h3>
+<p>Inspection des schémas existants :</p>
+<pre>
+SHOW DATABASES;
+</pre>
+<p>Validation du schéma actif :</p>
+<pre>
+SELECT DATABASE();
+</pre>
+
+<h3>4. Préparation du modèle</h3>
+<ul>
+  <li>Création des tables</li>
+  <li>Définition des clés primaires</li>
+  <li>Déclaration des clés étrangères</li>
+  <li>Paramétrage des contraintes d’intégrité</li>
+</ul>
+
+<h3>Exemple complet</h3>
+<pre>
+CREATE DATABASE gestion_projets
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_general_ci;
+
+USE gestion_projets;
+
+CREATE TABLE utilisateurs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(80) NOT NULL,
+    email VARCHAR(120) UNIQUE NOT NULL,
+    date_creation TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+</pre>
+
+</section>
+  </main>
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05 - Créer ta toute première base de données</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <h1>SQL de ZÉRO à HÉROS</h1>
+            <ul>
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="01-intro.html" class="active">01 Intro</a></li>
+                <li><a href="02-sql-cest-quoi.html">02 SQL c'est quoi ?</a></li>
+                <li><a href="03-conception-mcd-mld.html">03 Conception</a></li>
+                <li><a href="04-outils.html">04 Outils</a></li>
+                <li><a href="05-premiere-base.html">05 1ère base</a></li>
+                <li><a href="06-structure-types.html">06 Types</a></li>
+                <li><a href="07-manipuler-tables.html">07 Manipuler</a></li>
+                <li><a href="08-crud.html">08 CRUD</a></li>
+                <li><a href="09-relations.html">09 Relations</a></li>
+                <li><a href="10-deuxieme-table.html">10 2ème table</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section>
+            <h2>05 • On crée ta toute première base de données (5 clics)</h2>
+
+            <p style="font-size:2rem;text-align:center;margin:50px 0;color:#e67e22;">
+                Tu vas enfin dire à ton frigo : « Je veux un frigo qui s’appelle “animaux” »<br>
+                Et il va t’obéir.
+            </p>
+
+            <h3>Étape par étape (avec captures mentales)</h3>
+            <div class="exemple">
+                1. Ouvre http://localhost/phpmyadmin<br>
+                2. Dans le menu de gauche, clique sur « Nouvelle » (ou « New »)<br>
+                3. Dans le champ, tape : animaux<br>
+                4. Laisse « utf8mb4_general_ci » (c’est juste pour les accents)<br>
+                5. Clique sur « Créer »<br><br>
+                → Bravo ! Tu viens de créer ta première base de données !
+            </div>
+
+            <h3>La commande SQL derrière (pour les curieux)</h3>
+            <pre>CREATE DATABASE animaux;</pre>
+
+            <h3>5 exercices (c’est du gâteau)</h3>
+            <div class="exercice"><strong>1.</strong> Crée une base qui s’appelle “nutella”<br><button
+                    class="toggle-solution">Voir la solution</button>
+                <div class="solution">Tape “nutella” dans le champ et clique Créer</div>
+            </div>
+
+            <div class="exercice"><strong>2.</strong> Crée une base “ecole”<br><button class="toggle-solution">Voir la
+                    solution</button>
+                <div class="solution">Même chose → “ecole” → Créer</div>
+            </div>
+
+            <div class="exercice"><strong>3.</strong> Combien de bases as-tu maintenant ?<br><button
+                    class="toggle-solution">Voir la solution</button>
+                <div class="solution">Regarde dans le menu de gauche → tu les vois toutes</div>
+            </div>
+
+            <div class="exercice"><strong>4.</strong> Comment on écrit la commande pour créer une base “boutique”
+                ?<br><button class="toggle-solution">Voir la solution</button>
+                <div class="solution">CREATE DATABASE boutique;</div>
+            </div>
+
+            <div class="exercice"><strong>5.</strong> Tu es prêt(e) à créer ta première table ?<br><button
+                    class="toggle-solution">Voir la solution</button>
+                <div class="solution">Oui ! Page 06 → on crée une vraie table</div>
+            </div>
+
+            <p style="text-align:center;font-size:2.8rem;margin-top:80px;color:#3498db;">
+                Tu viens de créer ton premier frigo SQL !<br>
+                Prochaine étape : mettre des étagères dedans (les tables)
+            </p>
+        </section>
+    </main>
+    <script src="../script.js"></script>
+</body>
+
+</html>

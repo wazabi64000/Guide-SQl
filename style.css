@@ -1,0 +1,27 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Comic Neue', 'Arial', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color:#2d1b3d; line-height:1.7; min-height:100vh; }
+nav { background:rgba(0,0,0,0.85); position:fixed; top:0; width:100%; z-index:9999; backdrop-filter:blur(10px); }
+nav .container { max-width:1300px; margin:auto; padding:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+nav h1 { color:#ff6b6b; font-size:2rem; text-shadow: 0 0 10px #ff6b6b; }
+nav ul { display:flex; gap:1.8rem; flex-wrap:wrap; }
+nav a { color:#ffe66d; font-weight:bold; font-size:1.1rem; text-decoration:none; transition:0.3s; }
+nav a:hover, nav a.active { color:#ff6b6b; transform:scale(1.2); }
+
+main.container { max-width:1100px; margin:120px auto 80px; padding:20px; }
+section { background:rgba(255,255,255,0.95); margin:40px 0; padding:40px; border-radius:20px; box-shadow:0 20px 40px rgba(0,0,0,0.2); position:relative; overflow:hidden; }
+section::before { content:"SQL"; position:absolute; top:-50px; right:-50px; font-size:300px; color:rgba(255,107,107,0.1); font-weight:bold; }
+h2 { font-size:3rem; text-align:center; color:#ff6b6b; margin-bottom:30px; text-shadow:0 3px 10px rgba(0,0,0,0.2); }
+h3 { color:#764ba2; font-size:1.8rem; margin:30px 0 15px; }
+p { font-size:1.2rem; margin:15px 0; }
+pre { background:#2d1b3d; color:#ffe66d; padding:20px; border-radius:15px; font-size:1.1rem; overflow-x:auto; margin:20px 0; }
+.exercice { background:#ffe66d; padding:20px; border-radius:15px; margin:25px 0; border-left:8px solid #ff6b6b; }
+.solution { background:#c8f7c5; padding:20px; border-radius:15px; display:none; margin-top:10px; }
+.solution.show { display:block; }
+button { background:#ff6b6b; color:white; border:none; padding:12px 25px; font-size:1.1rem; border-radius:50px; cursor:pointer; margin-top:10px; }
+button:hover { background:#e55a5a; transform:scale(1.1); }
+
+@media (max-width:768px) {
+    h2 { font-size:2.2rem; }
+    nav .container { flex-direction:column; text-align:center; }
+    nav ul { margin-top:15px; gap:15px; }
+}

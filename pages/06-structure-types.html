@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06 - Les types de données (c’est quoi ce bazar ?)</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1>SQL en mode FUN</h1>
+            <ul>
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="01-intro.html" class="active">01 Intro</a></li>
+                <li><a href="02-sql-cest-quoi.html">02 SQL c'est quoi ?</a></li>
+                <li><a href="03-conception-mcd-mld.html">03 Conception</a></li>
+                <li><a href="04-outils.html">04 Outils</a></li>
+                <li><a href="05-premiere-base.html">05 1ère base</a></li>
+                <li><a href="06-structure-types.html">06 Types</a></li>
+                <li><a href="07-manipuler-tables.html">07 Manipuler</a></li>
+                <li><a href="08-crud.html">08 CRUD</a></li>
+                <li><a href="09-relations.html">09 Relations</a></li>
+                <li><a href="10-deuxieme-table.html">10 2ème table</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section>
+            <h2>06 • Les types de données : (Introduction rigolote : C’est comme choisir entre une boîte à chaussures ou un container pour ranger un éléphant… faut le bon type !)</h2>
+
+            <p style="font-size:1.6rem; text-align:center; margin:40px 0; color:#ffe66d;">
+                Si tu mets un numéro de téléphone dans une colonne faite pour 3 chiffres… bon courage pour appeler Mamie.
+            </p>
+
+            <h3>Les types les plus utiles (expliqués avec des chats)</h3>
+            <div class="exemple">
+                <strong>INT</strong> → pour les nombres entiers (âge du chat, nombre de vies restantes)<br>
+                <strong>VARCHAR(255)</strong> → texte court (nom du chat : "Minou", "Destructo")<br>
+                <strong>TEXT</strong> → texte long (histoire tragique du chat)<br>
+                <strong>DATE</strong> → date (anniversaire du chat)<br>
+                <strong>DECIMAL(10,2)</strong> → prix avec centimes (prix du paquet de croquettes)<br>
+                <strong>BOOLEAN</strong> → vrai/faux (le chat mord-il ? 1 = oui, 0 = mensonge)
+            </div>
+
+            <h3>Exemple complet</h3>
+            <pre>CREATE TABLE chats (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(50) NOT NULL,
+    age TINYINT,
+    poids DECIMAL(4,2),
+    adoption DATE,
+    mord BOOLEAN DEFAULT 1,
+    histoire TEXT
+);</pre>
+
+            <h3>5 exercices (avec chats, évidemment)</h3>
+            <div class="exercice">
+                <strong>1.</strong> Quel type pour le nom d’un humain ?<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">VARCHAR(100) → assez long pour "Jean-Kévin"</div>
+            </div>
+            <div class="exercice">
+                <strong>2.</strong> Quel type pour un prix de 19,99 € ?<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">DECIMAL(6,2) ou DECIMAL(10,2)</div>
+            </div>
+            <div class="exercice">
+                <strong>3.</strong> Crée une colonne "aime_les_caresses" (vrai/faux)<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">aime_les_caresses BOOLEAN</div>
+            </div>
+            <div class="exercice">
+                <strong>4.</strong> Quel type pour une date de naissance ?<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">DATE</div>
+            </div>
+            <div class="exercice">
+                <strong>5.</strong> Crée ta propre table "humains" avec 4 colonnes et les bons types<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">CREATE TABLE humains (id INT AUTO_INCREMENT PRIMARY KEY, prenom VARCHAR(50), age INT, solde_bancaire DECIMAL(10,2), heureux BOOLEAN);</div>
+            </div>
+
+            <p style="text-align:center; font-size:2.5rem; margin-top:70px; color:#ff6b6b;">
+                Tu sais maintenant choisir la bonne boîte pour chaque chose !<br>
+                → Page 07 : on va modifier et supprimer des tables (parce que des fois on se trompe)
+            </p>
+        </section>
+    </main>
+    <script src="../script.js"></script>
+</body>
+</html>

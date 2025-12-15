@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09 - Les relations entre tables</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1>SQL en mode FUN</h1>
+            <ul>
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="01-intro.html" class="active">01 Intro</a></li>
+                <li><a href="02-sql-cest-quoi.html">02 SQL c'est quoi ?</a></li>
+                <li><a href="03-conception-mcd-mld.html">03 Conception</a></li>
+                <li><a href="04-outils.html">04 Outils</a></li>
+                <li><a href="05-premiere-base.html">05 1ère base</a></li>
+                <li><a href="06-structure-types.html">06 Types</a></li>
+                <li><a href="07-manipuler-tables.html">07 Manipuler</a></li>
+                <li><a href="08-crud.html">08 CRUD</a></li>
+                <li><a href="09-relations.html">09 Relations</a></li>
+                <li><a href="10-deuxieme-table.html">10 2ème table</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section>
+            <h2>09 • Les relations : (Introduction rigolote : C’est comme Tinder… mais pour les tables !)</h2>
+
+            <p style="font-size:1.6rem; text-align:center; margin:40px 0; color:#ffe66d;">
+                Une table seule = célibataire. Deux tables liées = en couple (ou plan à trois, on juge pas)
+            </p>
+
+            <h3>Les 3 types d’amour</h3>
+            <div class="exemple">
+                <strong>1→1</strong> : un humain → un cœur brisé<br>
+                <strong>1→n</strong> : un humain → plusieurs chats (la vraie vie)<br>
+                <strong>n→n</strong> : plusieurs chats → plusieurs jouets (chaos organisé)
+            </div>
+
+            <h3>La clé étrangère (FOREIGN KEY)</h3>
+            <pre>CREATE TABLE proprietaires (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(50)
+);
+
+CREATE TABLE chats (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(50),
+    proprio_id INT,
+    FOREIGN KEY (proprio_id) REFERENCES proprietaires(id)
+);</pre>
+
+            <h3>5 exercices</h3>
+            <div class="exercice">
+                <strong>1.</strong> Crée une table "proprietaires"<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">CREATE TABLE proprietaires (id INT AUTO_INCREMENT PRIMARY KEY, nom VARCHAR(50));</div>
+            </div>
+            <div class="exercice">
+                <strong>2.</strong> Quel type de relation entre proprio et chats ?<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">1→n (un proprio → plusieurs chats)</div>
+            </div>
+            <div class="exercice">
+                <strong>3.</strong> Ajoute la clé étrangère dans la table chats<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">ALTER TABLE chats ADD COLUMN proprio_id INT, ADD FOREIGN KEY (proprio_id) REFERENCES proprietaires(id);</div>
+            </div>
+            <div class="exercice">
+                <strong>4.</strong> Relation entre "étudiants" et "cours" ?<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">n→n → il faut une table intermédiaire "inscriptions"</div>
+            </div>
+            <div class="exercice">
+                <strong>5.</strong> Dessine sur papier la relation proprio ↔ chats<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">Un cercle "proprietaires" → flèche "1,n" → cercle "chats"</div>
+            </div>
+
+            <p style="text-align:center; font-size:2.5rem; margin-top:70px; color:#ff6b6b;">
+                Tu sais maintenant faire matcher des tables !<br>
+                → Dernière page : on crée une deuxième table liée
+            </p>
+        </section>
+    </main>
+    <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 - Créer une deuxième table et la relier</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1>SQL en mode FUN</h1>
+            <ul>
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="01-intro.html" class="active">01 Intro</a></li>
+                <li><a href="02-sql-cest-quoi.html">02 SQL c'est quoi ?</a></li>
+                <li><a href="03-conception-mcd-mld.html">03 Conception</a></li>
+                <li><a href="04-outils.html">04 Outils</a></li>
+                <li><a href="05-premiere-base.html">05 1ère base</a></li>
+                <li><a href="06-structure-types.html">06 Types</a></li>
+                <li><a href="07-manipuler-tables.html">07 Manipuler</a></li>
+                <li><a href="08-crud.html">08 CRUD</a></li>
+                <li><a href="09-relations.html">09 Relations</a></li>
+                <li><a href="10-deuxieme-table.html">10 2ème table</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section>
+            <h2>10 • Deuxième table + relation : (Introduction rigolote : On passe du célibat à la relation sérieuse… pour tes tables !)</h2>
+
+            <p style="font-size:1.8rem; text-align:center; margin:50px 0; color:#ffe66d;">
+                On va créer une table "proprietaires" et la marier avec notre table "chats".
+            </p>
+
+            <h3>Étape par étape</h3>
+            <pre>-- 1. Table proprietaires
+CREATE TABLE proprietaires (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(50),
+    telephone VARCHAR(15)
+);
+
+-- 2. Ajouter la colonne proprio_id dans chats
+ALTER TABLE chats ADD COLUMN proprio_id INT;
+
+-- 3. Créer la relation (la bague de fiançailles)
+ALTER TABLE chats ADD FOREIGN KEY (proprio_id) REFERENCES proprietaires(id);</pre>
+
+            <h3>Exemple complet</h3>
+            <pre>INSERT INTO proprietaires (nom, telephone) VALUES ('Jean-Michel', '0601020304');
+INSERT INTO chats (nom, age, proprio_id) VALUES ('Minou', 3, 1);</pre>
+
+            <h3>5 exercices finaux</h3>
+            <div class="exercice">
+                <strong>1.</strong> Crée la table "proprietaires"<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">Voir le code ci-dessus</div>
+            </div>
+            <div class="exercice">
+                <strong>2.</strong> Ajoute la clé étrangère à "chats"<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">ALTER TABLE chats ADD FOREIGN KEY (proprio_id) REFERENCES proprietaires(id);</div>
+            </div>
+            <div class="exercice">
+                <strong>3.</strong> Insère un proprio et un chat qui lui appartient<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">INSERT INTO proprietaires (nom) VALUES ('Karine'); INSERT INTO chats (nom, proprio_id) VALUES ('Luna', LAST_INSERT_ID());</div>
+            </div>
+            <div class="exercice">
+                <strong>4.</strong> Crée deux tables liées de ton choix (ex: étudiants/cours)<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">Tu es prêt(e) ! Fais-le !</div>
+            </div>
+            <div class="exercice">
+                <strong>5.</strong> Bravo ! Tu as terminé le cours de zéro à héros !<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">Tu es maintenant un vrai ninja SQL. Va embêter tes collègues.</div>
+            </div>
+
+            <p style="text-align:center; font-size:3rem; margin-top:100px; color:#ff6b6b;">
+                FIN DU COURS !<br>
+                Tu sais créer des bases, des tables, les relier, et faire du CRUD.<br>
+                Tu es officiellement dangereux(se) avec SQL.<br><br>
+                Va créer ton propre projet maintenant !
+            </p>
+        </section>
+    </main>
+    <script src="../script.js"></script>
+</body>
+</html>

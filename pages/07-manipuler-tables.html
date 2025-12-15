@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>07 - Modifier et supprimer des tables</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1>SQL en mode FUN</h1>
+            <ul>
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="01-intro.html" class="active">01 Intro</a></li>
+                <li><a href="02-sql-cest-quoi.html">02 SQL c'est quoi ?</a></li>
+                <li><a href="03-conception-mcd-mld.html">03 Conception</a></li>
+                <li><a href="04-outils.html">04 Outils</a></li>
+                <li><a href="05-premiere-base.html">05 1ère base</a></li>
+                <li><a href="06-structure-types.html">06 Types</a></li>
+                <li><a href="07-manipuler-tables.html">07 Manipuler</a></li>
+                <li><a href="08-crud.html">08 CRUD</a></li>
+                <li><a href="09-relations.html">09 Relations</a></li>
+                <li><a href="10-deuxieme-table.html">10 2ème table</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section>
+            <h2>07 • Modifier et supprimer des tables : (Introduction rigolote : Parce que même les meilleurs architectes de frigo se trompent parfois…)</h2>
+
+            <p style="font-size:1.6rem; text-align:center; margin:40px 0; color:#ffe66d;">
+                « Oups, j’ai oublié une colonne » → pas grave, on va réparer ça !
+            </p>
+
+            <h3>Les 3 commandes magiques</h3>
+            <div class="exemple">
+                <strong>ALTER TABLE</strong> → modifier une table<br>
+                <strong>ADD COLUMN</strong> → ajouter une colonne<br>
+                <strong>DROP COLUMN</strong> → supprimer une colonne<br>
+                <strong>DROP TABLE</strong> → détruire toute la table (attention !)
+            </div>
+
+            <h3>Exemples concrets</h3>
+            <pre>-- Ajouter une colonne "race"
+ALTER TABLE chats ADD COLUMN race VARCHAR(50);
+
+-- Supprimer une colonne qu’on regrette
+ALTER TABLE chats DROP COLUMN mord;
+
+-- Tout détruire (irréversible !)
+DROP TABLE chats;</pre>
+
+            <h3>5 exercices (avec un peu de danger)</h3>
+            <div class="exercice">
+                <strong>1.</strong> Ajoute une colonne "poids" à ta table chats<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">ALTER TABLE chats ADD COLUMN poids DECIMAL(4,2);</div>
+            </div>
+            <div class="exercice">
+                <strong>2.</strong> Supprime la colonne "histoire"<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">ALTER TABLE chats DROP COLUMN histoire;</div>
+            </div>
+            <div class="exercice">
+                <strong>3.</strong> Commande pour tout détruire ?<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">DROP TABLE chats; (fais-le sur une table test d’abord !)</div>
+            </div>
+            <div class="exercice">
+                <strong>4.</strong> Ajoute une colonne "date_naissance" de type DATE<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">ALTER TABLE chats ADD COLUMN date_naissance DATE;</div>
+            </div>
+            <div class="exercice">
+                <strong>5.</strong> Crée une table test puis détruis-la immédiatement<br>
+                <button class="toggle-solution">Voir la solution</button>
+                <div class="solution">CREATE TABLE test (id INT); DROP TABLE test;</div>
+            </div>
+
+            <p style="text-align:center; font-size:2.5rem; margin-top:70px; color:#ff6b6b;">
+                Tu sais maintenant tout réparer (et tout casser) !<br>
+                → Page 08 : le CRUD (le cœur du métier)
+            </p>
+        </section>
+    </main>
+    <script src="../script.js"></script>
+</body>
+</html>
